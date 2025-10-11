@@ -1,4 +1,9 @@
-public class ResxSorter
+using System.Xml;
+using System.Xml.Linq;
+
+namespace ResxSorter.Core.Sorting;
+
+public class Sorter
 {
     public static XDocument SortDataByName(XDocument resxDocument)
     {
