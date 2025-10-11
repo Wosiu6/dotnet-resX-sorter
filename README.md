@@ -66,5 +66,3 @@ This project is licensed under the BSD 3-Clause License - see the [LICENSE](LICE
 - CySharp:
   - [ZLogger](https://github.com/Cysharp/ZLogger)
   - [ConsoleAppFramework](https://github.com/Cysharp/ConsoleAppFramework)
-
-*Built with ❤️ for cleaner RESX files.*
