@@ -6,15 +6,12 @@ namespace ResxSorter.Core.Sorting;
 
 public interface ISortHandler
 {
-    Task RunAsync(string[] fileNames);
+    Task RunAsync(string[] fileNames, CancellationToken cancellationToken = default);
 }
 
 public class SortHandler : ISortHandler
 {
-
-    private static readonly CancellationToken _cancellationToken = new();
-
-    public async Task RunAsync(string[] fileNames)
+    public async Task RunAsync(string[] fileNames, CancellationToken cancellationToken = default)
     {
         FrozenSet<string> filePaths = FileHelper.GetFileNamesFromArgs(fileNames);
 
@@ -24,14 +21,14 @@ public class SortHandler : ISortHandler
 
             using (var stream = new StreamReader(filePath))
             {
-                var doc = await XDocument.LoadAsync(stream, LoadOptions.PreserveWhitespace, _cancellationToken);
+                var doc = await XDocument.LoadAsync(stream, LoadOptions.PreserveWhitespace, cancellationToken);
 
                 sortedDoc = Sorter.SortDataByName(doc);
             }
 
             using (var stream = new StreamWriter(filePath))
             {
-                await sortedDoc.SaveAsync(stream, SaveOptions.None, _cancellationToken);
+                await sortedDoc.SaveAsync(stream, SaveOptions.None, cancellationToken);
             }
         }
     }
