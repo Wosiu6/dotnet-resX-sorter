@@ -2,7 +2,8 @@
 
 [![License: BSD 3-Clause](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](https://opensource.org/licenses/BSD-3-Clause)
 [![NuGet](https://img.shields.io/nuget/v/dotnet-resx-sorter?color=blue&label=NuGet)](https://www.nuget.org/packages/ResxSorter)
-[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/wosiu6){:target="_blank"}
+
+[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/wosiu6)
 
 
 
