@@ -15,12 +15,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ResxSorter.Tests", "ResxSor
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "git", "git", "{EBAAD088-DC83-4F0A-8A22-E44AA987E618}"
 	ProjectSection(SolutionItems) = preProject
-		pre-commit = pre-commit
+		..\git\pre-commit = ..\git\pre-commit
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "setup", "setup", "{0BB2EE3B-4645-4ED8-8EAC-E4ADBFAB3E96}"
 	ProjectSection(SolutionItems) = preProject
-		SetupGithook.ps1 = SetupGithook.ps1
+		..\setup\SetupGithook.ps1 = ..\setup\SetupGithook.ps1
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ResxSorter.Core", "ResxSorter.Core\ResxSorter.Core.csproj", "{D5C773FD-AADA-2DE9-27D3-42D15EDF8E35}"
