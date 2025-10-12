@@ -1,4 +1,6 @@
-# Resx Sorter [![Paypal][paypal-shield]][paypal-url] [![Buy me a coffee][coffee-shield]][coffee-url] [![GitHub][github-shield]][github-url] [![Nuget][nuget-shield]][nuget-url] [![License][license-shield]][license-url] 
+Resx Sorter
+============
+[![Paypal][paypal-shield]][paypal-url] [![Buy me a coffee][coffee-shield]][coffee-url] [![Nuget][nuget-shield]][nuget-url] [![License][license-shield]][license-url] [![GitHub][github-shield]][github-url]
 
 A simple git hook-compatible dotnet tool to sort entries in RESX (Resource) files alphabetically by key. It helps maintain consistency in localization files, reduces merge conflicts in version control, and makes it easier to scan for missing translations.
 
@@ -63,18 +65,17 @@ This project is licensed under the BSD 3-Clause License - see the [LICENSE](LICE
   - [ZLogger](https://github.com/Cysharp/ZLogger)
   - [ConsoleAppFramework](https://github.com/Cysharp/ConsoleAppFramework)
  
-
 [paypal-shield]: https://img.shields.io/static/v1?label=PayPal&message=Donate&style=flat-square&logo=paypal&color=blue
 [paypal-url]: https://www.paypal.com/donate/?hosted_button_id=MTY5DP7G8G6T4
 
-[coffee-shield]: https://img.shields.io/static/v1?label=BuyMeCoffee&message=BuyMeCoffee&style=flat-square&logo=buy-me-a-coffee&color=yellow
+[coffee-shield]: https://img.shields.io/static/v1?label=BuyMeCoffee&message=Donate&style=flat-square&logo=buy-me-a-coffee&color=orange
 [coffee-url]: https://www.buymeacoffee.com/wosiu6
 
 [nuget-shield]: https://img.shields.io/nuget/v/ResxSorter?color=green&label=NuGet
 [nuget-url]: https://www.nuget.org/packages/ResxSorter
 
-[license-shield]: https://img.shields.io/badge/License-BSD%203--Clause-orange.svg
+[license-shield]: https://img.shields.io/badge/License-BSD%203--Clause-purple.svg
 [license-url]: https://opensource.org/licenses/BSD-3-Clause
 
-[github-shield]: https://img.shields.io/static/v1?label=&message=Source&style=flat-square&logo=github&color=grey
+[github-shield]: https://img.shields.io/static/v1?label=&message=GitHub&style=flat-square&logo=github&color=grey
 [github-url]: https://github.com/Wosiu6/dotnet-resX-sorter
