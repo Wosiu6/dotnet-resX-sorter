@@ -30,7 +30,7 @@ A simple .NET command-line tool to sort entries in RESX (Resource) files alphabe
 1. Clone this repository:
    ```bash
    git clone https://github.com/Wosiu6/dotnet-resX-sorter.git
-   cd dotnet-resX-sorter
+   cd dotnet-resX-sorter/src
    ```
 
 2. Build and install the tool:
