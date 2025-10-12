@@ -16,16 +16,19 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v3
       with:
-        dotnet-version: '8.0.x'
+        dotnet-version: '9.0.x'
 
     - name: Restore dependencies
       run: dotnet restore
 
     - name: Build solution
-      run: dotnet build --configuration Release --no-restore
+      run: dotnet build src --configuration Release --no-restore
 
     - name: Run tests
-      run: dotnet test --no-restore --verbosity normal
+      run: dotnet test src --no-restore --verbosity normal
+      
+    - name: Pack application
+      run: dotnet pack src
 
     - name: Publish application
-      run: dotnet publish --configuration Release --output ./publish
+      run: dotnet publish src --configuration Release --output ./publish
