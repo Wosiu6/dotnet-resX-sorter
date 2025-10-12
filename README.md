@@ -15,25 +15,11 @@ A simple .NET command-line tool to sort entries in RESX (Resource) files alphabe
 
 ## Prerequisites
 
-- .NET 8.
+- .NET 9.
 - Basic familiarity with command-line tools.
 - Optionally: familiarity with git hooks/bash.
 
 ## Installation
-
-### Via NuGet (Recommended)
-
-Install the global tool:
-
-```bash
-dotnet tool install --global dotnet-resx-sorter
-```
-
-Update to the latest version:
-
-```bash
-dotnet tool update --global dotnet-resx-sorter
-```
 
 ### From Source
 
@@ -46,16 +32,21 @@ dotnet tool update --global dotnet-resx-sorter
 2. Build and install the tool:
    ```bash
    dotnet build
-   dotnet tool install --global --add-source ./nupkg dotnet-resx-sorter
+   dotnet pack
+   dotnet tool install --global --add-source ./nupkg ResxSorter
    ```
+3. Ensure the git and setup folders are coppied down to the project you want to set up the git hook in.
+4. Run the setup script via PowerShell or cmd.
 
+[How to use dotnet tools](https://learn.microsoft.com/en-us/dotnet/core/tools/global-tools-how-to-use)
 ## Usage
 
-Run the tool from the command line. The basic syntax is:
+If installed properly, the tool should automatically sort all .resx files you are trying to commit. 
 
-```bash
-dotnet resxsorter [options] <file1.resx> [file2.resx ...]
-```
+Alternatively, you could use it directly from the commandline by running `dotnet sortresx path/to/example.resx path/to/example1.resx...`
+
+## Troubleshooting
+1. Resx files are not sorting: `dotnet tool restore --interactive` should sort you out.
 
 ## License
 
