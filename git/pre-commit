@@ -26,7 +26,7 @@ if [ ${#resx_files[@]} -eq 0 ]; then
 fi
 
 # Build the command string
-command="dotnet resx-sorter sort"
+command="dotnet resxsort -f"
 for file in "${resx_files[@]}"; do
   command+=" $file"
 done
