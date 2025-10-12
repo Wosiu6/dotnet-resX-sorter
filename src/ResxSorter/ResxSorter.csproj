@@ -12,7 +12,9 @@
 		<PackAsTool>true</PackAsTool>
 		<ToolCommandName>resxsort</ToolCommandName>
 		<PackageOutputPath>./nupkg</PackageOutputPath>
-		
+		<PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -22,7 +24,7 @@
 	  </PackageReference>
 	  <PackageReference Include="ZLogger" Version="2.5.10" />
 	</ItemGroup>
-
+	
 	<ItemGroup>
 	  <ProjectReference Include="..\ResxSorter.Core\ResxSorter.Core.csproj" />
 	</ItemGroup>
