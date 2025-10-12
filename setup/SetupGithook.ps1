@@ -7,8 +7,8 @@ catch {
 
 try {
     $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-    $SourcePath = Join-Path -Path $ScriptDir -ChildPath "git\hooks\pre-commit"
-    $DestinationPath = Join-Path -Path $ScriptDir -ChildPath ".git\hooks\pre-commit"
+    $SourcePath = Join-Path -Path $ScriptDir -ChildPath "..\git\hooks\pre-commit"
+    $DestinationPath = Join-Path -Path $ScriptDir -ChildPath "..\.git\hooks\pre-commit"
 
     Copy-Item -Path $SourcePath -Destination $DestinationPath -Force
     icacls $DestinationPath /grant Everyone:F
