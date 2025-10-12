@@ -1,7 +1,7 @@
 # .NET ResX Sorter
 
 [![License: BSD 3-Clause](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](https://opensource.org/licenses/BSD-3-Clause)
-[![NuGet](https://img.shields.io/nuget/v/dotnet-resx-sorter?color=blue&label=NuGet)](https://www.nuget.org/packages/dotnet-resx-sorter) <!-- Placeholder; update if published -->
+[![NuGet](https://img.shields.io/nuget/v/dotnet-resx-sorter?color=blue&label=NuGet)](https://www.nuget.org/packages/ResxSorter) <!-- Placeholder; update if published -->
 
 A simple .NET command-line tool to sort entries in RESX (Resource) files alphabetically by key. This helps maintain consistency in localization files, reduces merge conflicts in version control, and makes it easier to scan for missing translations.
 
