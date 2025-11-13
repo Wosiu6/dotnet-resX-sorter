@@ -2,14 +2,10 @@
 using ResxSorter.Core.Sorting;
 using ResxSorter.Core.Utils;
 using System.Collections.Frozen;
-using System.IO;
 using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Xml.Linq;
-using Xunit;
 
-namespace ResxSorter.Core.Tests.Sorting;
+namespace ResxSorter.Tests.Sorting;
 
 public class SortHandlerTests
 {
@@ -154,8 +150,26 @@ public class TestableSortHandler(Func<string, StreamReader> readFunc, Func<strin
             using (var stream = _writeFunc(filePath))
             {
                 await sortedDoc.SaveAsync(stream, SaveOptions.None, cancellationToken);
-                await stream.FlushAsync(cancellationToken); // Ensure all data is written
+                await stream.FlushAsync(cancellationToken);
             }
         }
+    }
+
+    public async Task<IReadOnlyList<string>> CheckAsync(string[] fileNames, CancellationToken cancellationToken = default)
+    {
+        FrozenSet<string> filePaths = FileHelper.GetFileNamesFromArgs(fileNames);
+        var unsorted = new List<string>();
+        foreach (var filePath in filePaths)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            using var stream = _readFunc(filePath);
+            var doc = await XDocument.LoadAsync(stream, LoadOptions.PreserveWhitespace, cancellationToken);
+            var sorted = Sorter.SortDataByName(doc);
+            if (!XNode.DeepEquals(doc, sorted))
+            {
+                unsorted.Add(filePath);
+            }
+        }
+        return unsorted;
     }
 }
