@@ -20,7 +20,10 @@ if [ ${#resx_files[@]} -eq 0 ]; then
   exit 0
 fi
 
-dotnet resxsort -f "${resx_files[@]}"
+# Convert array to comma-separated string
+resx_files_csv=$(IFS=,; echo "${resx_files[*]}")
+
+dotnet resxsort "$resx_files_csv"
 
 if [ $? -ne 0 ]; then
   echo "Error sorting .resx files."
