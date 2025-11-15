@@ -46,7 +46,7 @@ public class FileHelperTests
     [Fact]
     public void GetFileNamesFromArgs_NullArgs_ThrowsArgumentNullException()
     {
-        string[] args = null;
+        string[] args = null!;
 
         Action getFileNamesFromArgs = () => FileHelper.GetFileNamesFromArgs(args);
 

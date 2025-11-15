@@ -1,16 +1,13 @@
 #!/bin/sh
 
-# Get the list of changed files (including staged)
-changed_files=$(git diff --name-only --cached --diff-filter=AM)
+changed_files=$(git diff --name-only --cached --diff-filter=ACMR)
 
-# Check if git command failed
 if [ $? -ne 0 ]; then
-  echo "Error getting changed files. Is this a git repository?"
+  echo "Error getting changed files."
   exit 1
 fi
 
 resx_files=()
-# Iterate through changed files and collect resx files
 for file in $changed_files; do
   case "$file" in
     *.resx|*.RESX|*.Resx|*.resX)
@@ -19,29 +16,22 @@ for file in $changed_files; do
   esac
 done
 
-# Check if any resx files were found
 if [ ${#resx_files[@]} -eq 0 ]; then
-  echo "No changed resx files found."
   exit 0
 fi
 
-# Build the command string
-command="dotnet resxsort -f"
-for file in "${resx_files[@]}"; do
-  command+=" $file"
-done
+# Convert array to comma-separated string
+resx_files_csv=$(IFS=,; echo "${resx_files[*]}")
 
-# Execute the command
-eval $restool_command
-
-for file in "${resx_files[@]}"; do
-  git add $file
-done
+dotnet resxsort "$resx_files_csv"
 
 if [ $? -ne 0 ]; then
-    echo "Error executing restool command."
-    exit 1
+  echo "Error sorting .resx files."
+  exit 1
 fi
 
-echo "Resx files sorted."
+for file in "${resx_files[@]}"; do
+  git add "$file"
+done
+
 exit 0
