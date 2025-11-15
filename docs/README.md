@@ -49,7 +49,9 @@ A simple git hook-compatible dotnet tool to sort entries in RESX (Resource) file
 ## Usage
 If installed properly, the tool should automatically sort all .resx files you are trying to commit. 
 
-Alternatively, you could use it directly from the command line by running `dotnet sortresx path/to/example.resx path/to/example1.resx...`
+Alternatively, you could use it directly from the command line by running `dotnet sortresx path/to/example.resx,path/to/example1.resx...`
+
+You can also check if files are sorted already (useful for linters): `dotnet sortresx --check path/to/example.resx,path/to/example1.resx...`
 
 [How to use dotnet tools](https://learn.microsoft.com/en-us/dotnet/core/tools/global-tools-how-to-use)
 ## Troubleshooting
